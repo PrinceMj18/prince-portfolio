@@ -789,3 +789,50 @@ main > section { position: relative; padding: 120px 0; scroll-margin-top: var(--
         font-size: 14px;
     }
 }
+
+/* Music volume and soundtrack credits */
+.music-volume-panel {
+  flex-direction: column;
+  align-items: stretch;
+  width: min(310px, calc(100vw - 28px));
+  gap: 13px;
+}
+
+.music-volume-controls {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.music-credit {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 11px;
+  border-top: 1px solid rgba(255, 255, 255, .12);
+}
+
+.music-credit-label {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  color: #8ba9d1;
+}
+
+.music-credit-title {
+  color: #fff;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.45;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.music-credit-title:hover {
+  color: #8ba9d1;
+}
+
+.music-credit-source {
+  color: #aab6c8;
+  font-size: 10px;
+}

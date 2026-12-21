@@ -264,7 +264,12 @@ const ICONS = {
   external: '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>',
   close: '<path d="M18 6 6 18M6 6l12 12"/>',
   left: '<path d="m15 18-6-6 6-6"/>',
-  right: '<path d="m9 18 6-6-6-6"/>'
+  right: '<path d="m9 18 6-6-6-6"/>',
+
+  "volume-2": '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>',
+
+  "volume-x": '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/>'
+
 };
 
 function icon(name, cls = "") {
@@ -275,7 +280,7 @@ function icon(name, cls = "") {
    brand's monochrome mark from the Simple Icons set (free CDN). */
 const LOGOS = {
   gohighlevel: { name: "GoHighLevel", img: "https://directory.gohighlevel.com/images/HighLevel-Logo_Full-Color_Dark-Blue_Artwork.png" },
-  powerbi:     { name: "Power BI", img: "https://upload.wikimedia.org/wikipedia/commons/6/61/Power-BI-logo-300x79.png" },
+  powerbi:     { name: "Power BI", img: "assets/images/powerbi.jpg" },
   capcut:      { name: "CapCut", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Capcut-icon.svg/1280px-Capcut-icon.svg.png" },
   googleflow: {
   name: "Google Flow",
@@ -890,6 +895,8 @@ function initThesisCarousels() {
 }
 
 /* ---------------- BACKGROUND MUSIC ---------------- */
+
+/* ---------------- BACKGROUND MUSIC ---------------- */
 let backgroundMusic;
 let musicWasPlayingBeforeVideo = false;
 
@@ -901,87 +908,55 @@ function initBackgroundMusic() {
 
   const player = document.createElement("div");
   player.className = "music-player";
-  player.innerHTML = `
-    <div class="music-volume-panel">
-      <label class="music-volume-label" for="portfolio-music-volume">Volume</label>
-      <input id="portfolio-music-volume" class="music-volume" type="range"
-        min="0" max="1" step="0.01" value="0.45"
-        aria-label="Background music volume">
-      <span class="music-volume-value">45%</span>
-    </div>
-    <button type="button" class="music-toggle" aria-label="Play background jazz music" aria-pressed="false">
-      ${icon("volume-2")}<span>Music</span>
-    </button>`;
-  document.body.appendChild(player);
-
-  const control = player.querySelector(".music-toggle");
-  const volumeSlider = player.querySelector(".music-volume");
-  const volumeValue = player.querySelector(".music-volume-value");
-
-  const update = playing => {
-    control.innerHTML = `${icon(playing ? "volume-2" : "volume-x")}<span>${playing ? "Music on" : "Music"}</span>`;
-    control.setAttribute("aria-label", playing ? "Pause background jazz music" : "Play background jazz music");
-    control.setAttribute("aria-pressed", String(playing));
-    control.classList.toggle("is-playing", playing);
-  };
-
-  const attemptPlayback = async () => {
-    try {
-      await backgroundMusic.play();
-      update(true);
-    } catch (error) {
-      // Browsers may block audible autoplay until the visitor interacts.
-      update(false);
-      control.title = "Click to start the background jazz music.";
-    }
-  };
-
-  control.addEventListener("click", async () => {
-    if (backgroundMusic.paused) {
-      try {
-        await backgroundMusic.play();
-        update(true);
-      } catch (error) {
-        update(false);
-        control.title = "Check that assets/audio/jazz-background.mp3 exists.";
-      }
-    } else {
-      backgroundMusic.pause();
-      update(false);
-    }
-  });
-
-  volumeSlider.addEventListener("input", () => {
-    backgroundMusic.volume = Number(volumeSlider.value);
-    volumeValue.textContent = `${Math.round(backgroundMusic.volume * 100)}%`;
-  });
-
-  backgroundMusic.addEventListener("pause", () => update(false));
-  backgroundMusic.addEventListener("play", () => update(true));
-
-  // Attempt autoplay immediately when the player initializes.
-
-function initBackgroundMusic() {
-  backgroundMusic = new Audio("assets/audio/jazz-background.mp3");
-  backgroundMusic.loop = true;
-  backgroundMusic.preload = "auto";
-  backgroundMusic.volume = 0.45;
-
-  const player = document.createElement("div");
-  player.className = "music-player";
 
   player.innerHTML = `
     <div class="music-volume-panel">
-      <label class="music-volume-label" for="portfolio-music-volume">Volume</label>
-      <input id="portfolio-music-volume" class="music-volume"
-        type="range" min="0" max="1" step="0.01"
-        value="0.45" aria-label="Background music volume">
-      <span class="music-volume-value">45%</span>
+
+      <div class="music-volume-controls">
+        <label class="music-volume-label" for="portfolio-music-volume">
+          Volume
+        </label>
+
+        <input
+          id="portfolio-music-volume"
+          class="music-volume"
+          type="range"
+          min="0"
+          max="1"
+          step="0.01"
+          value="0.45"
+          aria-label="Background music volume"
+        >
+
+        <span class="music-volume-value">45%</span>
+      </div>
+
+      <div class="music-credit">
+        <span class="music-credit-label">NOW PLAYING</span>
+
+        <a
+          href="https://www.youtube.com/watch?v=BFSWlDpA6C4"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="music-credit-title"
+        >
+          Doki Doki Literature Club! (Main Theme)
+        </a>
+
+        <span class="music-credit-source">
+          Doki Doki Literature Club! OST
+        </span>
+      </div>
+
     </div>
 
-    <button type="button" class="music-toggle"
-      aria-label="Play background jazz music" aria-pressed="false">
-      ${icon("volume-2")}<span>Music</span>
+    <button
+      type="button"
+      class="music-toggle"
+      aria-label="Play background music"
+      aria-pressed="false"
+    >
+      ${icon("volume-x")}<span>Music</span>
     </button>
   `;
 
@@ -991,8 +966,6 @@ function initBackgroundMusic() {
   const volumeSlider = player.querySelector(".music-volume");
   const volumeValue = player.querySelector(".music-volume-value");
 
-  let soundUnlocked = false;
-
   const update = playing => {
     control.innerHTML = `
       ${icon(playing ? "volume-2" : "volume-x")}
@@ -1001,68 +974,29 @@ function initBackgroundMusic() {
 
     control.setAttribute(
       "aria-label",
-      playing ? "Pause background jazz music" : "Play background jazz music"
+      playing ? "Pause background music" : "Play background music"
     );
 
     control.setAttribute("aria-pressed", String(playing));
     control.classList.toggle("is-playing", playing);
   };
 
-  const startMusic = async () => {
-    try {
-      backgroundMusic.muted = false;
-      await backgroundMusic.play();
-      update(true);
-      return true;
-    } catch (error) {
-      update(false);
-      return false;
-    }
-  };
-
-  // Attempt muted autoplay on page load.
-  backgroundMusic.muted = true;
-
-  backgroundMusic.play().then(() => {
-    update(true);
-  }).catch(() => {
-    backgroundMusic.muted = false;
-    update(false);
-  });
-
-  // Enable audible playback after the visitor's first interaction.
-  const unlockMusic = async () => {
-    if (soundUnlocked) return;
-
-    soundUnlocked = true;
-    backgroundMusic.muted = false;
-
-    if (backgroundMusic.paused) {
-      await startMusic();
-    } else {
-      update(true);
-    }
-
-    document.removeEventListener("pointerdown", unlockMusic);
-    document.removeEventListener("keydown", unlockMusic);
-  };
-
-  document.addEventListener("pointerdown", unlockMusic);
-  document.addEventListener("keydown", unlockMusic);
-
-  // Manual music toggle.
   control.addEventListener("click", async () => {
-    soundUnlocked = true;
-
     if (backgroundMusic.paused) {
-      await startMusic();
+      try {
+        backgroundMusic.muted = false;
+        await backgroundMusic.play();
+        update(true);
+      } catch (error) {
+        update(false);
+        control.title = "Check that the background music file exists.";
+      }
     } else {
       backgroundMusic.pause();
       update(false);
     }
   });
 
-  // Volume control.
   volumeSlider.addEventListener("input", () => {
     backgroundMusic.volume = Number(volumeSlider.value);
     volumeValue.textContent =
@@ -1072,9 +1006,6 @@ function initBackgroundMusic() {
   backgroundMusic.addEventListener("pause", () => update(false));
   backgroundMusic.addEventListener("play", () => update(true));
 }
-
-}
-
 function pauseMusicForVideo() {
   musicWasPlayingBeforeVideo = !!backgroundMusic && !backgroundMusic.paused;
   if (musicWasPlayingBeforeVideo) backgroundMusic.pause();
