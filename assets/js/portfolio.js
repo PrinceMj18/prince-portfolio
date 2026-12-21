@@ -72,7 +72,7 @@ const CRM = {
       ["assets/crm/anna-deal-stage-update.png","Deal stage update"],
       ["assets/crm/james-deal-stage-update.png","Another deal stage update"]
     ] },
-    { icon: "repeat", title: "Workflow Automation", desc: "Connecting a lead tracker in Google Sheets to Gmail using Make, so a new row can trigger an internal notification.", learned: ["Connecting Google Sheets and Gmail securely", "Mapping spreadsheet columns into an email", "Testing the scenario with sample lead data", "Adding a filter to check that a lead email field is not empty"], media: [
+    { icon: "repeat", title: "Workflow Automation", desc: "Connecting a lead tracker in Google Sheets to Gmail using Make, so a new row can trigger an internal notification.", learned: ["Connecting Google Sheets and Gmail using Make.", "Mapping spreadsheet columns into an email", "Testing the scenario with sample lead data", "Adding a filter to check that a lead email field is not empty"], media: [
       ["assets/crm/make-google-sheets-trigger-configuration.png","Google Sheets trigger configuration in Make"],
       ["assets/crm/make-google-sheets-trigger-created.png","Google Sheets watch-new-rows module"],
       ["assets/crm/PrimeNest Realty — Automated Lead Notification.png","Lead notification scenario"],
@@ -198,7 +198,7 @@ const WEBDEV = {
   learning: [
     { icon: "code", title: "Backend development", text: "Building server-side logic and routes with Laravel and PHP." },
     { icon: "database", title: "Database management", text: "Designing MySQL tables and relationships for real records." },
-    { icon: "repeat", title: "CRUD operations", text: "Creating, reading, updating and deleting records safely." },
+    { icon: "repeat", title: "CRUD operations", text: "Implementing create, read, update and delete (CRUD) operations." },
     { icon: "target", title: "Web app deployment", text: "Preparing an application to run live beyond my local machine." }
   ],
   github: "https://github.com/PrinceMj18/CCA-CDSO-Maintenance-Reporting",
@@ -229,7 +229,7 @@ const WEBDEV = {
 const COMMITMENT = {
   headline: "I may be new to CRM, but I am ready to put in the work.",
   paragraphs: [
-    "I understand that mastering CRM requires consistency, patience, and practical experience. I am willing to dedicate more than eight hours a day when necessary to learning, practicing, exploring new features, and improving my understanding of CRM systems.",
+    "I understand that mastering CRM requires consistency, patience, and practical experience. I am committed to consistent learning, hands-on practice and continuous improvement when necessary to learning, practicing, exploring new features, and improving my understanding of CRM systems.",
     "I welcome constructive feedback, unfamiliar challenges, and opportunities to learn from experienced professionals."
   ],
   stat: { value: "8+", unit: "hours a day", text: "I am willing to dedicate this time when needed to learn, practise and explore CRM systems." },
@@ -528,7 +528,7 @@ function renderWebDev() {
   </a>
 `;
   $("#webdev-root").innerHTML = `
-    ${sectionHead("Web development", "Backend systems and databases, built end to end.")}
+    ${sectionHead("Web development", "Developing backend systems and database-driven applications.")}
     <article class="capstone reveal">
       <div class="capstone-top">
         <div>
