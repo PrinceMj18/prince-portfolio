@@ -411,19 +411,46 @@ function renderCRM() {
     </article>`;
   }).join("");
 
-  $("#crm-root").innerHTML = `
+  
+$("#crm-root").innerHTML = `
     <div class="crm-intro reveal">
-      <div class="gh-logo-card crm-tools-mark"><strong>CRM PRACTICE</strong><span>EngageBay</span><i>+</i><span>Make</span></div>
+      <div class="gh-logo-card crm-tools-mark">
+        <strong>CRM PRACTICE</strong>
+        <span>EngageBay</span>
+        <i>+</i>
+        <span>Make</span>
+      </div>
       <div>
         <span class="eyebrow">CRM and operations practice</span>
         <h2>My CRM Learning Journey</h2>
         <p>${CRM.intro}</p>
       </div>
     </div>
-    <div class="sub-title reveal"><h3>Practice projects</h3><p>Six focused case studies · Select a project to explore</p></div>
+
+    <div class="crm-learning-note reveal">
+      <strong>Learning and Development Note</strong>
+      <p>
+    I used ChatGPT as a learning and guidance tool throughout this
+    practice project. It helped me understand CRM concepts, explore
+    platform features, troubleshoot workflows, and improve my
+    understanding of CRM processes. The hands-on exercises allowed
+    me to apply these concepts and develop my practical skills.
+  </p>
+
+  <p>
+    I also explored GoHighLevel through introductory YouTube tutorials, including walkthroughs of its interface, CRM features, and sub-account setup. Because I did not have access to a paid account, my exposure was limited to educational videos rather than extensive hands-on practice.
+  </p>
+    </div>
+
+    <div class="sub-title reveal">
+      <h3>Practice projects</h3>
+      <p>Six focused case studies · Select a project to explore</p>
+    </div>
+
     <div class="project-grid">${cards}</div>
     <div class="gallery reveal">${galleryShell("crm", CRM.gallery)}</div>`;
 }
+
 
 function renderAnalytics() {
   const caps = ANALYTICS.capabilities.map(c => `
