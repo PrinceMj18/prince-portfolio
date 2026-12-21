@@ -168,7 +168,7 @@ const VIDEOS = [
     category: "AI",
     title: "AI Recipe Content— S’mores",
     description: "An AI-generated food-content concept featuring a s’mores-inspired recipe. The project explores how generated scenes can be arranged into a short, visually cohesive food video.",
-    tools: ["Capcut", "Meta AI", "ChatGPT", "Gemini"],
+    tools: ["CapCut", "Meta AI", "ChatGPT", "Gemini"],
     learned: "Exploring prompt-led visual creation and shaping generated scenes around a consistent food-content idea.",
     url: "assets/video/AI-RECIPE-CONTENT-SMORES.mp4",
     thumb: "assets/video/thumbnails/AI-RECIPE-CONTENT-SMORES.jpg"
@@ -177,7 +177,7 @@ const VIDEOS = [
     category: "AI",
     title: "AI Recipe Content— Chips",
     description: "An AI-generated food-content concept centred on a chips recipe. The video explores prompt-guided scene creation and the presentation of a simple food idea in short-form content.",
-    tools: ["Capcut", "Meta AI", "ChatGPT", "Gemini"],
+    tools: ["CapCut", "Meta AI", "ChatGPT", "Gemini"],
     learned: "Using a clear creative direction to develop AI-generated visuals for a short-form recipe concept.",
     url: "assets/video/AI-RECIPE-CONTENT-CHIPS.mp4",
     thumb: "assets/video/thumbnails/AI-RECIPE-CONTENT-CHIPS.jpg"
@@ -229,10 +229,10 @@ const WEBDEV = {
 const COMMITMENT = {
   headline: "I may be new to CRM, but I am ready to put in the work.",
   paragraphs: [
-    "I understand that mastering CRM requires consistency, patience, and practical experience. I am committed to consistent learning, hands-on practice and continuous improvement when necessary to learning, practicing, exploring new features, and improving my understanding of CRM systems.",
+    "I understand that mastering CRM requires consistency, patience, and practical experience. I am committed to continuous learning, hands-on practice, exploring new features, and improving my understanding of CRM systems.",
     "I welcome constructive feedback, unfamiliar challenges, and opportunities to learn from experienced professionals."
   ],
-  stat: { value: "8+", unit: "hours a day", text: "I am willing to dedicate this time when needed to learn, practise and explore CRM systems." },
+  stat: { value: "Growth", unit: "", text: "Committed to developing practical CRM skills through consistent learning, hands-on practice and continuous improvement." },
   goal: "My goal is not simply to complete my internship. I want to develop practical expertise, become a valuable team member, and build a long-term career in CRM."
 };
 
