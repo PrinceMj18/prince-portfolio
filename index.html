@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prince Jayem J. Cabanela | Aspiring CRM Specialist</title>
+  <meta name="description" content="Portfolio of Prince Jayem J. Cabanela, Computer Science student and aspiring CRM Specialist focused on GoHighLevel, data analytics, video content and web development.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="stylesheet" href="assets/css/portfolio.css">
+</head>
+<body>
+  <a class="skip-link" href="#home">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="Prince Cabanela, back to top">
+        <span class="brand-mark">
+  <img
+    src="assets/images/favicon.png"
+    alt="Prince Cabanela logo"
+  >
+</span>
+        <span class="brand-name">Prince Cabanela</span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#crm">CRM</a>
+        <a href="#analytics">Analytics</a>
+        <a href="#videos">Video</a>
+        <a href="#webdev">Web Dev</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm" href="#contact">Contact Me</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero dark"><div class="container" id="hero-root"></div></section>
+    <section id="about" class="section light"><div class="container" id="about-root"></div></section>
+    <section id="crm" class="section featured"><div class="container" id="crm-root"></div></section>
+    <section id="analytics" class="section paper"><div class="container" id="analytics-root"></div></section>
+    <section id="videos" class="section light"><div class="container" id="videos-root"></div></section>
+    <section id="webdev" class="section paper"><div class="container" id="webdev-root"></div></section>
+    <section id="commitment" class="section commitment"><div class="container" id="commitment-root"></div></section>
+    <section id="contact" class="section light"><div class="container" id="contact-root"></div></section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><strong>Prince Jayem J. Cabanela</strong><br>Aspiring CRM Specialist | Computer Science Student</p>
+      <a href="#home" class="footer-top">Back to top</a>
+    </div>
+  </footer>
+
+  <!-- Project case study dialog -->
+  <div class="case-modal" id="caseModal" hidden role="dialog" aria-modal="true" aria-labelledby="caseTitle">
+    <div class="case-dialog">
+      <header class="case-header">
+        <div><span class="case-kicker">PROJECT CASE STUDY</span><h2 id="caseTitle"></h2></div>
+        <button class="case-close" id="caseClose" type="button" aria-label="Close project details">×</button>
+      </header>
+      <p class="case-description" id="caseDescription"></p>
+      <div class="case-content">
+        <div class="case-visual">
+          <button class="case-image-button" id="caseImageButton" type="button" aria-label="View screenshot larger"><img id="caseImage" alt=""></button>
+          <div class="case-image-controls">
+            <span id="caseCounter"></span>
+            <div><button id="casePrev" type="button" aria-label="Previous screenshot">←</button><button id="caseNext" type="button" aria-label="Next screenshot">→</button></div>
+          </div>
+          <p class="case-caption" id="caseCaption"></p>
+        </div>
+        <aside class="case-learning"><h3>What I learned</h3><ul id="caseLearned"></ul></aside>
+      </div>
+      <div class="case-thumbnails" id="caseThumbnails" aria-label="Project screenshots"></div>
+      <p class="case-note">Practice project using fictional sample data. Screenshots document the learning process and are not live customer records.</p>
+    </div>
+  </div>
+
+  <!-- Lightbox for screenshots and videos -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Preview">
+    <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Close preview"></button>
+    <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Previous"></button>
+    <div class="lb-stage" id="lbStage"></div>
+    <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Next"></button>
+    <p class="lb-caption" id="lbCaption"></p>
+  </div>
+
+  <script src="assets/js/portfolio.js" defer></script>
+</body>
+<style>
+  /* Force logo containers to be perfectly square */
+.logo {
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+    min-height: 56px;
+    flex: 0 0 56px;
+    aspect-ratio: 1 / 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+/* Default logo image sizing */
+.logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* Crop Google Flow's rectangular image into a square */
+.logo img[src*="google-flow.png"] {
+    object-fit: cover;
+    object-position: center;
+}
+/* Horizontal video tools layout */
+.video-tools {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+    max-width: 100% !important;
+    margin-bottom: 48px;
+}
+
+/* Keep logo tiles aligned */
+.video-tools .logo-tile {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .video-tools {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .video-tools {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+}
+/* Zoom Gemini logo while keeping its container square */
+.video-tools .logo img[src*="gemini.png"] {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transform: scale(1.35);
+}
+/* Navigation brand logo */
+.brand-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.brand-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+</style>
+</html>
