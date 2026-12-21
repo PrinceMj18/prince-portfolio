@@ -384,7 +384,7 @@ function renderAbout() {
         <div class="chips" aria-label="Interests">${interests}</div>
       </div>
       <aside class="mini-card reveal">
-        <div class="card-icon">${icon("briefcase")}</div>
+        <div class="card-icon mcdonalds-icon"><img src="assets/images/mcdo.webp" alt="McDonald's logo"></div>
         <h3>${ABOUT.experience.title}, ${ABOUT.experience.org}</h3>
         <p class="meta">Customer service experience</p>
         <ul class="skill-list">${skills}</ul>
