@@ -19,7 +19,7 @@ const SITE = {
   description: "I am an aspiring CRM Specialist with a technical foundation in web development, data analytics, and digital content creation. I enjoy exploring new technologies and continuously improving my skills through hands-on practice.",
   heroLine: "Curious about technology. Passionate about learning. Committed to mastering CRM.",
   focusNote: "Currently focused on developing practical CRM skills and understanding business automation.",
-  heroBadges: ["powerbi", "laravel", "capcut"],
+  heroBadges: ["engagebay", "make", "powerbi", "laravel", "capcut", "chatgpt"],
   profileImage: "assets/images/profile.jpg",
   contact: {
     email: "cabanelaprince18@gmail.com",
@@ -282,6 +282,16 @@ const LOGOS = {
   gohighlevel: { name: "GoHighLevel", img: "https://directory.gohighlevel.com/images/HighLevel-Logo_Full-Color_Dark-Blue_Artwork.png" },
   powerbi:     { name: "Power BI", img: "assets/images/powerbi.jpg" },
   capcut:      { name: "CapCut", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Capcut-icon.svg/1280px-Capcut-icon.svg.png" },
+
+  engagebay: {
+    name: "EngageBay",
+    img: "assets/images/engagebay.webp"
+  },
+  make: {
+    name: "Make",
+    img: "assets/images/make.webp"
+  },
+
   googleflow: {
   name: "Google Flow",
   img: "assets/images/google-flow.png",
