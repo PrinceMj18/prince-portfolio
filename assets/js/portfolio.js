@@ -30,7 +30,7 @@ const SITE = {
 };
 
 const ABOUT = {
-  lead: "I am a fourth-year BS Computer Science student at City College of Angeles, Philippines, building a career in CRM, business operations and digital growth.",
+  lead: "I am a fourth-year BS Computer Science student at City College of Angeles, building a career in CRM, business operations and digital growth.",
   body: [
     "My interests sit where technology meets how a business actually runs: customer relationship management, business operations, data analytics, web development, and digital content creation.",
     "I also bring hands-on customer service experience from my time as a Service Crew member at McDonald's. It taught me to communicate clearly under pressure, work as part of a team, and keep customers informed and well served."
@@ -357,7 +357,7 @@ function renderHero() {
 
     <div class="profile-tag">
       <strong>Computer Science Student</strong>
-      <span>City College of Angeles, Philippines</span>
+      <span>City College of Angeles</span>
     </div>
 
   </div>
